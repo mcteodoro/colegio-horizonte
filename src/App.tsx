@@ -15,7 +15,7 @@ function useTable<T>(table:string,order='created_at'){
  return {data,loading,error}
 }
 function Shell({children}:{children:React.ReactNode}){
- return <div className="shell"><header><Link className="brand" to="/"><span>CH</span><div><strong>Colégio Horizonte</strong><small>Ensino Fundamental e Médio</small></div></Link><nav><NavLink to="/">Início</NavLink><NavLink to="/professores">Professores</NavLink><NavLink to="/turmas">Turmas</NavLink><NavLink to="/horarios">Horários</NavLink><NavLink to="/admin">Admin</NavLink></nav></header><main>{children}</main><footer>Colégio Horizonte · Portal escolar</footer></div>
+ return <div className="shell">{!supabaseConfigured&&<div className="notice">Faltam as variáveis do Supabase na Vercel.</div>}<header><Link className="brand" to="/"><span>CH</span><div><strong>Colégio Horizonte</strong><small>Ensino Fundamental e Médio</small></div></Link><nav><NavLink to="/">Início</NavLink><NavLink to="/professores">Professores</NavLink><NavLink to="/turmas">Turmas</NavLink><NavLink to="/horarios">Horários</NavLink><NavLink to="/admin">Admin</NavLink></nav></header><main>{children}</main><footer>Colégio Horizonte · Portal escolar</footer></div>
 }
 function Home(){
  const teachers=useTable<Teacher>('teachers','name');const classes=useTable<ClassRoom>('classes','name');const events=useTable<EventItem>('calendar_events','event_date')
