@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
-import { supabase } from './supabase'
+import { supabase, supabaseConfigured } from './supabase'
 
 type Teacher={id:string;name:string;subject:string;education?:string;bio?:string;email?:string}
 type ClassRoom={id:string;name:string;grade_level:string;shift:string;room?:string;school_year:number;capacity:number;description?:string}
